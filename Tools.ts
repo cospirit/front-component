@@ -92,11 +92,11 @@ export default class Tools {
             ageBetween18andMore: this.getPercentageForAttribute(
                 irisAttributes, totalIrisAttributes, "ageBetween18andMore", "population",
             ),
-            numberOfActiveCsppHousehold: this.getPercentageForAttribute(
-                irisAttributes, totalIrisAttributes, "numberOfActiveCsppHousehold", "ageBetween15andMore",
+            numberOfActiveCsppHousehold: this.getPercentageForAttributeCSP(
+                irisAttributes, totalIrisAttributes, "numberOfActiveCsppHousehold",
             ),
-            numberOfActiveCspmHousehold: this.getPercentageForAttribute(
-                irisAttributes, totalIrisAttributes, "numberOfActiveCspmHousehold", "ageBetween15andMore",
+            numberOfActiveCspmHousehold: this.getPercentageForAttributeCSP(
+                irisAttributes, totalIrisAttributes, "numberOfActiveCspmHousehold",
             ),
             ageBetween25AndMore: this.getPercentageForAgeOf25AndMore(
                 irisAttributes, totalIrisAttributes, "population",

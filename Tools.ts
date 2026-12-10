@@ -74,10 +74,10 @@ export default class Tools {
             numberOfFamilyWithChild: this.getPercentageForAttribute(
                 irisAttributes, totalIrisAttributes, "numberOfFamilyWithChild", "numberOfFamily",
             ),
-            numberOfActiveCSPP: this.getPercentageForAttributeCSP(
+            numberOfActiveCSPP: this.getPercentageForAttributeCSPPopulation(
                 irisAttributes, totalIrisAttributes, "numberOfActiveCSPP",
             ),
-            numberOfActiveCSPM: this.getPercentageForAttributeCSP(
+            numberOfActiveCSPM: this.getPercentageForAttributeCSPPopulation(
                 irisAttributes, totalIrisAttributes, "numberOfActiveCSPM",
             ),
             numberOfRetiredBetween64andMore: this.getPercentageForAttribute(
@@ -92,10 +92,10 @@ export default class Tools {
             ageBetween18andMore: this.getPercentageForAttribute(
                 irisAttributes, totalIrisAttributes, "ageBetween18andMore", "population",
             ),
-            numberOfActiveCsppHousehold: this.getPercentageForAttributeCSP(
+            numberOfActiveCsppHousehold: this.getPercentageForAttributeCSPHousehold(
                 irisAttributes, totalIrisAttributes, "numberOfActiveCsppHousehold",
             ),
-            numberOfActiveCspmHousehold: this.getPercentageForAttributeCSP(
+            numberOfActiveCspmHousehold: this.getPercentageForAttributeCSPHousehold(
                 irisAttributes, totalIrisAttributes, "numberOfActiveCspmHousehold",
             ),
             ageBetween25AndMore: this.getPercentageForAgeOf25AndMore(
@@ -139,7 +139,7 @@ export default class Tools {
             / (totalIrisAttributes[attribute] / totalIrisAttributes[divider]);
     }
 
-    public static getPercentageForAttributeCSP(
+    public static getPercentageForAttributeCSPPopulation(
         irisAttributes: Attributes,
         totalIrisAttributes: Attributes,
         attribute: string,
@@ -148,6 +148,20 @@ export default class Tools {
             + irisAttributes.numberOfRetiredBetween64andMore + irisAttributes.numberOfUnactiveBetween15and64;
         const totalCspSum = totalIrisAttributes.numberOfActiveCSPP + totalIrisAttributes.numberOfActiveCSPM
             + totalIrisAttributes.numberOfRetiredBetween64andMore + totalIrisAttributes.numberOfUnactiveBetween15and64;
+
+        const irisPercentage = (irisAttributes[attribute] / cspSum) * 100;
+        const totalPercentage = (totalIrisAttributes[attribute] / totalCspSum) * 100;
+
+        return (irisPercentage / totalPercentage) * 100;
+    }
+
+    public static getPercentageForAttributeCSPHousehold(
+        irisAttributes: Attributes,
+        totalIrisAttributes: Attributes,
+        attribute: string,
+    ) {
+        const cspSum = irisAttributes.numberOfActiveCsppHousehold + irisAttributes.numberOfActiveCspmHousehold;
+        const totalCspSum = totalIrisAttributes.numberOfActiveCsppHousehold + totalIrisAttributes.numberOfActiveCspmHousehold;
 
         const irisPercentage = (irisAttributes[attribute] / cspSum) * 100;
         const totalPercentage = (totalIrisAttributes[attribute] / totalCspSum) * 100;
